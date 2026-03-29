@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">VoiceTranslate</string>
+    <string name="tap_to_speak">TAP TO SPEAK</string>
+    <string name="recording">● RECORDING</string>
+    <string name="listening_placeholder">Listening… speak now</string>
+    <string name="original_placeholder">Your speech will appear here</string>
+    <string name="translation_placeholder">Translation will appear here</string>
+    <string name="translating">Translating…</string>
+    <string name="cancel">Cancel</string>
+    <string name="select_language">Select Language</string>
+    <string name="source_label">SOURCE</string>
+    <string name="target_label">TARGET ▾</string>
+    <string name="original_speech_title">ORIGINAL SPEECH</string>
+    <string name="translation_title">TRANSLATION</string>
+    <string name="info_mic">🔐 Mic Permission</string>
+    <string name="info_ml">🤖 ML Kit</string>
+    <string name="info_api">🌐 LibreTranslate</string>
+</resources>

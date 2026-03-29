@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    tools:context=".MainActivity">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_header"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="4dp">
+
+                <!-- App Icon -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="14dp"
+                    app:cardBackgroundColor="@color/accent"
+                    app:cardElevation="8dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="🎙"
+                        android:textSize="22sp"
+                        android:gravity="center"/>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Title Block -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="14dp">
+                    <TextView
+                        android:id="@+id/tvAppTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_name"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="-0.02"
+                        android:textColor="@color/text_primary"/>
+                    <TextView
+                        android:id="@+id/tvAppSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Speech · EN → 🇪🇸 Spanish"
+                        android:textSize="12sp"
+                        android:textColor="@color/accent_light"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
+
+                <!-- More Options -->
+                <ImageButton
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_button"
+                    android:src="@drawable/ic_more_vert"
+                    android:contentDescription="More options"
+                    android:tint="@color/text_secondary"/>
+
+            </LinearLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="32dp">
+
+            <!-- ── Mic Button Section ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="32dp"
+                android:paddingBottom="24dp">
+
+                <!-- Outer pulse ring -->
+                <FrameLayout
+                    android:id="@+id/micRippleOuter"
+                    android:layout_width="156dp"
+                    android:layout_height="156dp"
+                    android:background="@drawable/bg_mic_outer_ring">
+
+                    <!-- Inner ring -->
+                    <FrameLayout
+                        android:layout_width="126dp"
+                        android:layout_height="126dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_mic_inner_ring">
+
+                        <!-- Mic Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/micButton"
+                            android:layout_width="96dp"
+                            android:layout_height="96dp"
+                            android:layout_gravity="center"
+                            android:text="🎤"
+                            android:textSize="34sp"
+                            android:backgroundTint="@color/bg_dark"
+                            app:cornerRadius="48dp"
+                            app:elevation="8dp"
+                            app:rippleColor="@color/accent_ripple"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
+
+                    </FrameLayout>
+                </FrameLayout>
+
+                <!-- Recording Label -->
+                <TextView
+                    android:id="@+id/tvMicLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TAP TO SPEAK"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.25"
+                    android:textColor="@color/text_dim"
+                    android:fontFamily="monospace"
+                    android:layout_marginTop="18dp"/>
+
+            </LinearLayout>
+
+            <!-- ── Language Selector Card ── -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="16dp"
+                    android:layout_marginHorizontal="0dp">
+
+                    <!-- Source: English -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_lang_box"
+                        android:padding="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🇺🇸" android:textSize="22sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="English" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_secondary" android:layout_marginTop="4dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SOURCE" android:textSize="9sp" android:letterSpacing="0.15" android:textColor="@color/text_dim" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+
+                    <!-- Arrow -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_marginHorizontal="8dp"
+                        app:cardBackgroundColor="@color/border"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="0dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="→"
+                            android:textSize="18sp"
+                            android:textColor="@color/accent"
+                            android:gravity="center"/>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Target Language (tappable) -->
+                    <LinearLayout
+                        android:id="@+id/layoutTargetLang"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_lang_box_target"
+                        android:padding="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
+                        <TextView android:id="@+id/tvTargetFlag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🇪🇸" android:textSize="22sp"/>
+                        <TextView android:id="@+id/tvTargetName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Spanish" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_secondary" android:layout_marginTop="4dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TARGET ▾" android:textSize="9sp" android:letterSpacing="0.15" android:textColor="@color/text_dim" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Original Speech Card ── -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Card Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingBottom="10dp">
+                        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_dot_accent" android:layout_marginEnd="8dp"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ORIGINAL SPEECH" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.15" android:textColor="@color/text_muted"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🇺🇸 EN" android:textSize="10sp" android:textStyle="bold" android:textColor="@color/text_dim"/>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" android:layout_marginBottom="12dp"/>
+
+                    <!-- Speech Text -->
+                    <TextView
+                        android:id="@+id/tvOriginalText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
+                        android:text="Your speech will appear here"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_dimmer"
+                        android:textStyle="italic"
+                        android:lineSpacingMultiplier="1.55"
+                        android:gravity="top"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Translation Card ── -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/bg_translated"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/border_green"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Card Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingBottom="10dp">
+                        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_dot_green" android:layout_marginEnd="8dp"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="TRANSLATION" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.15" android:textColor="@color/text_muted"/>
+                        <TextView android:id="@+id/tvTransLangLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🇪🇸 SPANISH" android:textSize="10sp" android:textStyle="bold" android:textColor="@color/text_dim"/>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_green" android:layout_marginBottom="12dp"/>
+
+                    <!-- Loading Row -->
+                    <LinearLayout
+                        android:id="@+id/loadingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <ProgressBar
+                            android:id="@+id/progressTranslating"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:indeterminateTint="@color/accent"
+                            style="?android:attr/progressBarStyleSmall"/>
+                        <TextView
+                            android:id="@+id/tvTranslatingLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Translating…"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_dim"
+                            android:textStyle="italic"
+                            android:layout_marginStart="10dp"/>
+                    </LinearLayout>
+
+                    <!-- Placeholder -->
+                    <TextView
+                        android:id="@+id/tvTranslatedPlaceholder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
+                        android:text="Translation will appear here"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_dimmer"
+                        android:textStyle="italic"
+                        android:lineSpacingMultiplier="1.55"
+                        android:gravity="top"/>
+
+                    <!-- Translated Text -->
+                    <TextView
+                        android:id="@+id/tvTranslatedText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_green"
+                        android:lineSpacingMultiplier="1.6"
+                        android:letterSpacing="-0.01"
+                        android:gravity="top"
+                        android:visibility="gone"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Error Box ── -->
+            <LinearLayout
+                android:id="@+id/errorBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_error_box"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/tvErrorText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_red"/>
+            </LinearLayout>
+
+            <!-- ── Info Strip ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:paddingVertical="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔐 Mic Permission" android:textSize="10sp" android:textColor="@color/text_dimmer" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" | " android:textSize="12sp" android:textColor="@color/border"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🤖 ML Kit" android:textSize="10sp" android:textColor="@color/text_dimmer" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" | " android:textSize="12sp" android:textColor="@color/border"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌐 LibreTranslate" android:textSize="10sp" android:textColor="@color/text_dimmer" android:textStyle="bold"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

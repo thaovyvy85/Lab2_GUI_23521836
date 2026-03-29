@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:viewBindingIgnore="true">
+    <color name="bg">#0A0A12</color>
+    <color name="bg_header">#0D0D1A</color>
+    <color name="bg_card">#0F0F1E</color>
+    <color name="bg_dark">#16162A</color>
+    <color name="bg_translated">#0C150C</color>
+    <color name="border">#1A1A2E</color>
+    <color name="border_target">#2D2D5A</color>
+    <color name="border_green">#1A2E1A</color>
+    <color name="accent">#6366F1</color>
+    <color name="accent_light">#A5B4FC</color>
+    <color name="accent_deep">#4F46E5</color>
+    <color name="accent_ripple">#336366F1</color>
+    <color name="text_primary">#F0F0F8</color>
+    <color name="text_secondary">#C7C7E8</color>
+    <color name="text_muted">#6B6B9B</color>
+    <color name="text_dim">#4B4B6B</color>
+    <color name="text_dimmer">#2E2E48</color>
+    <color name="text_green">#86EFAC</color>
+    <color name="text_red">#F87171</color>
+    <color name="bg_error">#1E0F0F</color>
+    <color name="border_error">#3D1515</color>
+</resources>
